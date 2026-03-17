@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple E-commerce Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+
+   <style>
+    /*hover effect */
+    .product-card .card{
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .product-card .card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand fw-bold">Simple E-commerce Shop</span>
+  <span class="text-white">🛒 <strong id="cartCount">0</strong> item(s) — Total: <strong id="cartTotal">₹0</strong></span>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- Filter Buttons -->
+  <div class="mb-4">
+    <strong>Filter by Category:</strong>
+    <button class="btn btn-primary btn-sm ms-2 filter-btn" onclick="filter('all')">All</button>
+    <button class="btn btn-outline-primary btn-sm ms-1 filter-btn" onclick="filter('electronics')">Electronics</button>
+    <button class="btn btn-outline-primary btn-sm ms-1 filter-btn" onclick="filter('clothing')">Clothing</button>
+    <button class="btn btn-outline-primary btn-sm ms-1 filter-btn" onclick="filter('books')">Books</button>
+    <button class="btn btn-outline-primary btn-sm ms-1 filter-btn" onclick="filter('automobile')">Automobile</button>
+  </div>
+
+  <!-- Products -->
+  <div class="row g-3" id="products">
+
+    <!-- Electronics -->
+    <div class="col-md-4 product-card" data-category="electronics">
+  <div class="card h-100">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" class="card-img-top" alt="Sony Headphones" style="height: 200px; object-fit: cover;">
+    <div class="card-body">
+      <span class="badge bg-primary mb-2">Electronics</span>
+      <h6 class="card-title">Sony WH-1000XM5 Headphones</h6>
+      <p class="text-muted small">Noise-cancelling wireless headphones with 30hr battery.</p>
+      <p class="fw-bold">₹29,990</p>
+      <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 29990)">Add to Cart</button>
+      <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 29990)">Remove from Cart</button>
+    </div>
+  </div>
+</div>
+
+    <div class="col-md-4 product-card" data-category="electronics">
+      <div class="card h-100">
+        <img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s26-ultra-r2.jpg" 
+        class="card-img-top" alt="Samsung Galaxy S26 Ultra" style="height: 200px; object-fit: contain; background:#f5f5f5;">        
+        <div class="card-body">
+          <span class="badge bg-primary mb-2">Electronics</span>
+          <h6 class="card-title">Samsung Galaxy S26 Ultra</h6>
+          <p class="text-muted small">200MP camera smartphone with S Pen and AI features.</p>
+          <p class="fw-bold">₹1,29,999</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 129999)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 129999)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="electronics">
+      <div class="card h-100">
+        <img src="https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg" 
+        class="card-img-top" alt="Apple MacBook Air M4" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <span class="badge bg-primary mb-2">Electronics</span>
+          <h6 class="card-title">Apple MacBook Air M4</h6>
+          <p class="text-muted small">Thin and light laptop with M4 chip and 18hr battery.</p>
+          <p class="fw-bold">₹1,14,900</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 114900)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 114900)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clothing -->
+    <div class="col-md-4 product-card" data-category="clothing">
+      <div class="card h-100">
+        <img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?w=400"
+     class="card-img-top" alt="Levi's Jacket" style="height:200px; object-fit:cover;">
+        <div class="card-body">
+          <span class="badge mb-2" style="background:#7D3C98">Clothing</span>
+          <h6 class="card-title">Levi's Sherpa Trucker Jacket</h6>
+          <p class="text-muted small">Classic denim jacket with a cozy sherpa lining.</p>
+          <p class="fw-bold">₹5,499</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 5499)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 5499)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="clothing">
+  <div class="card h-100">
+    <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400"
+         class="card-img-top" alt="Louis Philippe Shirt" style="height:200px; object-fit:cover;">
+    <div class="card-body">
+      <span class="badge mb-2" style="background:#7D3C98">Clothing</span>
+      <h6 class="card-title">Louis Philippe Slim Fit Shirt</h6>
+      <p class="text-muted small">Premium cotton slim fit formal shirt, wrinkle-resistant with a sharp collar.</p>
+      <p class="fw-bold">₹2,499</p>
+      <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 2499)">Add to Cart</button>
+      <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 2499)">Remove from Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="col-md-4 product-card" data-category="clothing">
+  <div class="card h-100">
+    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400"
+         class="card-img-top" alt="Allen Solly Polo" style="height:200px; object-fit:cover;">
+    <div class="card-body">
+      <span class="badge mb-2" style="background:#7D3C98">Clothing</span>
+      <h6 class="card-title">Allen Solly Regular Fit Polo</h6>
+      <p class="text-muted small">Soft pique cotton polo with a comfortable regular fit, ideal for smart casual wear.</p>
+      <p class="fw-bold">₹1,299</p>
+      <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 1299)">Add to Cart</button>
+      <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 1299)">Remove from Cart</button>
+    </div>
+  </div>
+</div>
+
+    <!-- Books -->
+    <div class="col-md-4 product-card" data-category="books">
+      <div class="card h-100">
+        <img src="data:image/jpeg;base64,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"
+     class="card-img-top" alt="Atomic Habits" style="height: 200px;; object-fit:contain; background: #f5f5f5;">
+        <div class="card-body">
+          <span class="badge mb-2" style="background: #1602cb;">Books</span>
+          <h6 class="card-title">Atomic Habits — James Clear</h6>
+          <p class="text-muted small">A proven framework for building good habits.</p>
+          <p class="fw-bold">₹499</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 499)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 499)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="books">
+      <div class="card h-100">
+        <img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg"
+     class="card-img-top" alt="Psychology of Money" style="height:200px; object-fit:contain; background:#f5f5f5;">
+        <div class="card-body">
+          <span class="badge mb-2" style="background: #1602cb;">Books</span>
+          <h6 class="card-title">The Psychology of Money</h6>
+          <p class="text-muted small">Timeless lessons on wealth and happiness by Morgan Housel.</p>
+          <p class="fw-bold">₹399</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 399)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 399)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="books">
+      <div class="card h-100">
+        <img src="https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg"
+     class="card-img-top" alt="Deep Work" style="height:200px; object-fit:contain; background:#f5f5f5;">
+        <div class="card-body">
+          <span class="badge mb-2" style="background: #1602cb;">Books</span>
+          <h6 class="card-title">Deep Work — Cal Newport</h6>
+          <p class="text-muted small">Rules for focused success in a distracted world.</p>
+          <p class="fw-bold">₹449</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 449)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 449)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Automobile -->
+    <div class="col-md-4 product-card" data-category="automobile">
+      <div class="card h-100">
+        <img src="https://imgs.search.brave.com/tKzjcacwS0muU_NnN4YujTtwTt6qtDJaMFe2nLJnFKU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9kamQx/eHFqeDJrZG52LmNs/b3VkZnJvbnQubmV0/L3Bob3Rvcy8zNi82/LzQ4MjE1Nl8xMTk0/Ml9MMi5qcGc"
+     class="card-img-top" alt="Nextbase Dash Cam" style="height:200px; object-fit:cover;">
+        <div class="card-body">
+          <span class="badge bg-warning text-dark mb-2">Automobile</span>
+          <h6 class="card-title">Nextbase 622GW Dash Cam</h6>
+          <p class="text-muted small">4K dash cam with Emergency SOS and Alexa built-in.</p>
+          <p class="fw-bold">₹18,999</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 18999)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 18999)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="automobile">
+      <div class="card h-100">
+        <img src="https://imgs.search.brave.com/bSu1eW7OpbEauXjozD59aGTAO2Fp9ltjh0YZXmg4akY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9kOTF6/dHFtdHg3dTFrLmNs/b3VkZnJvbnQubmV0/L0NsaWVudENvbnRl/bnQvSW1hZ2VzL01l/ZGl1bS8yMDIzMTIx/NDA1MTU0Ni1hMWE0/NDhlYS1jMDhkLTQz/NGUtOTEwMS1lNmEw/OWViYjM0ODMuanBn"
+     class="card-img-top" alt="Bosch Car Vacuum" style="height:200px; object-fit:contain; background: #f5f5f5;">
+        <div class="card-body">
+          <span class="badge bg-warning text-dark mb-2">Automobile</span>
+          <h6 class="card-title">Bosch Car Vacuum Cleaner</h6>
+          <p class="text-muted small">Cordless vacuum with HEPA filter for car interiors.</p>
+          <p class="fw-bold">₹3,499</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 3499)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 3499)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 product-card" data-category="automobile">
+      <div class="card h-100">
+        <img src="https://imgs.search.brave.com/nUIlLpwrBhrqK9TJ-BfjioOVxfaLYOGHGyfrCdr-5ws/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9keG0u/Y29udGVudGNlbnRl/ci5taWNoZWxpbi5j/b20vYXBpL3dlZGlh/L2RhbS90cmFuc2Zv/cm0vYjk4cnB5eGY2/MWI0eGd0ZTR0dXQx/a2k4emgvcGltX3By/ZXZpZXc_dD1yZXNp/emUmd2lkdGg9MC41"
+     class="card-img-top" alt="Michelin Tyres" style="height:200px; object-fit:cover;">
+        <div class="card-body">
+          <span class="badge bg-warning text-dark mb-2">Automobile</span>
+          <h6 class="card-title">Michelin Pilot Sport 5 (Set of 4)</h6>
+          <p class="text-muted small">High-performance summer tyres with excellent wet grip.</p>
+          <p class="fw-bold">₹52,000</p>
+          <button class="btn btn-success btn-sm w-100 add-btn" onclick="addToCart(this, 52000)">Add to Cart</button>
+          <button class="btn btn-danger btn-sm w-100 remove-btn d-none" onclick="removeFromCart(this, 52000)">Remove from Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Total Section -->
+  <div class="card mt-4 mb-5">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div>
+        <h5 class="mb-0">Total Amount</h5>
+        <small class="text-muted" id="itemCount">0 item(s) in cart</small>
+      </div>
+      <h4 class="mb-0 text-dark" id="totalDisplay">₹0</h4>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  let total = 0, count = 0;
+
+  function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+  function updateUI() {
+    document.getElementById('cartTotal').textContent = fmt(total);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('totalDisplay').textContent = fmt(total);
+    document.getElementById('itemCount').textContent = count + ' item(s) in cart';
+  }
+
+function addToCart(btn, price) {
+    total += price; count++;
+    btn.classList.add('d-none');
+    btn.nextElementSibling.classList.remove('d-none');
+    updateUI();
+  }
+
+  function removeFromCart(btn, price) {
+    total -= price; count--;
+    btn.classList.add('d-none');
+    btn.previousElementSibling.classList.remove('d-none');
+    updateUI();
+  }
+
+  function filter(category) {
+  // update active button
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-outline-primary');
+  });
+  event.target.classList.remove('btn-outline-primary');
+  event.target.classList.add('btn-primary');
+
+  // show/hide cards
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
